@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisis Bisnis - MapScore</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind.config.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.0/dist/cdn.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        @media (max-width: 1024px) {
+            [x-cloak] { display: none !important; }
+        }
+
+        /* Score circle */
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(var(--score-color) var(--score-percent), #e2e8f0 0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .score-circle::before {
+            content: '';
+            position: absolute;
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: white;
+        }
+
+        .score-value {
+            position: relative;
+            z-index: 1;
+            font-size: 3.5rem;
+            font-weight: bold;
+            line-height: 1;
+        }
+    </style>
+</head>
+<body class="bg-surface h-screen overflow-hidden" x-data="dashboardApp()">
+    <div class="min-h-screen flex flex-col">
+        <!-- Header -->
+        <header class="bg-white border-b border-border shadow-sm">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="h-10 w-10 bg-gradient-to-br from-primary to-secondary rounded-xl flex items-center justify-center">
+                            <i data-lucide="map-pin" class="h-5 w-5 text-white"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-xl font-bold text-text-primary">
+                                <span class="gradient-text">MapScore</span>
+                            </h1>
+                            <p class="text-xs text-text-tertiary" x-text="business.name"></p>
+                        </div>
+                    </div>
+                    <button
+                        @click="goBack"
+                        class="flex items-center gap-2 px-4 py-2 text-text-secondary hover:text-text-primary hover:bg-surface2 rounded-lg transition-colors"
+                    >
+                        <i data-lucide="arrow-left" class="h-4 w-4"></i>
+                        <span class="text-sm">Ganti Bisnis</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="max-w-6xl mx-auto">
+                <!-- Page Title -->
+                <div class="mb-8 fade-in">
+                    <h2 class="text-3xl font-bold text-text-primary mb-2">
+                        Analisis Performa Bisnis
+                    </h2>
+                    <p class="text-text-secondary text-lg">
+                        Saran personal untuk meningkatkan skor Google Maps Anda
+                    </p>
+                </div>
+
+                <!-- Score Overview -->
+                <div class="bg-white rounded-2xl shadow-lg border border-border p-8 mb-6 fade-in">
+                    <div class="flex flex-col lg:flex-row items-center gap-8">
+                        <!-- Score Circle -->
+                        <div class="flex-shrink-0">
+                            <div
+                                class="score-circle"
+                                :style="`--score-color: ${getScoreColor(business.score)}; --score-percent: ${business.score}%;`"
+                            >
+                                <div class="text-center">
+                                    <div class="score-value" :class="getScoreTextColor(business.score)" x-text="business.score"></div>
+                                    <div class="text-sm text-text-tertiary mt-1">dari 100</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Score Details -->
+                        <div class="flex-1 w-full">
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                <!-- Rating -->
+                                <div class="text-center md:text-left">
+                                    <div class="flex items-center justify-center md:justify-start gap-2 mb-2">
+                                        <i data-lucide="star" class="h-5 w-5 text-warning fill-warning"></i>
+                                        <span class="text-2xl font-bold text-text-primary" x-text="business.rating"></span>
+                                    </div>
+                                    <p class="text-sm text-text-secondary">Rating Rata-rata</p>
+                                    <p class="text-xs text-text-tertiary mt-1" x-text="business.reviewCount + ' ulasan'"></p>
+                                </div>
+
+                                <!-- Photos -->
+                                <div class="text-center md:text-left">
+                                    <div class="flex items-center justify-center md:justify-start gap-2 mb-2">
+                                        <i data-lucide="image" class="h-5 w-5 text-primary"></i>
+                                        <span class="text-2xl font-bold text-text-primary" x-text="business.photoCount"></span>
+                                    </div>
+                                    <p class="text-sm text-text-secondary">Foto Bisnis</p>
+                                    <p class="text-xs text-text-tertiary mt-1" :class="business.photoCount < 50 ? 'text-warning' : 'text-success'" x-text="business.photoCount < 50 ? 'Perlu ditambah' : 'Jumlah baik'"></p>
+                                </div>
+
+                                <!-- Response Rate -->
+                                <div class="text-center md:text-left">
+                                    <div class="flex items-center justify-center md:justify-start gap-2 mb-2">
+                                        <i data-lucide="message-circle" class="h-5 w-5 text-success"></i>
+                                        <span class="text-2xl font-bold text-text-primary" x-text="business.responseRate + '%'"></span>
+                                    </div>
+                                    <p class="text-sm text-text-secondary">Tingkat Respon</p>
+                                    <p class="text-xs text-text-tertiary mt-1" :class="business.responseRate < 80 ? 'text-warning' : 'text-success'" x-text="business.responseRate < 80 ? 'Perlu ditingkatkan' : 'Sangat baik'"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Suggestions -->
+                <div class="mb-6 fade-in">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="h-10 w-10 bg-gradient-to-br from-secondary to-secondaryLight rounded-xl flex items-center justify-center">
+                            <i data-lucide="sparkles" class="h-5 w-5 text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-text-primary">Saran AI</h3>
+                            <p class="text-sm text-text-tertiary">Rekomendasi personal untuk bisnis Anda</p>
+                        </div>
+                    </div>
+
+                    <!-- Suggestions Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <template x-for="suggestion in suggestions" :key="suggestion.id">
+                            <div class="bg-white rounded-xl shadow-md border border-border p-5 card-hover fade-in">
+                                <div class="flex items-start gap-4">
+                                    <!-- Icon -->
+                                    <div class="flex-shrink-0">
+                                        <div
+                                            class="h-12 w-12 rounded-xl flex items-center justify-center"
+                                            :class="suggestion.bgColor"
+                                        >
+                                            <i :data-lucide="suggestion.icon" class="h-6 w-6" :class="suggestion.iconColor"></i>
+                                        </div>
+                                    </div>
+
+                                    <!-- Content -->
+                                    <div class="flex-1">
+                                        <h4 class="font-semibold text-text-primary mb-2" x-text="suggestion.title"></h4>
+                                        <p class="text-sm text-text-secondary mb-3" x-text="suggestion.description"></p>
+
+                                        <!-- Priority Badge -->
+                                        <div class="flex items-center gap-2">
+                                            <span
+                                                class="px-2 py-1 rounded-lg text-xs font-medium"
+                                                :class="suggestion.priorityClass"
+                                                x-text="suggestion.priority"
+                                            ></span>
+                                            <span class="text-xs text-text-tertiary" x-text="suggestion.impact"></span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Arrow -->
+                                    <div class="flex-shrink-0">
+                                        <i data-lucide="chevron-right" class="h-5 w-5 text-text-tertiary"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="bg-gradient-to-br from-primary to-secondary rounded-2xl shadow-lg p-8 text-white fade-in">
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-2">Siap untuk Meningkatkan Skor Anda?</h3>
+                            <p class="text-white/80 text-lg">Terapkan saran di atas dan lihat perbedaannya dalam 30 hari</p>
+                        </div>
+                        <button
+                            @click="trackProgress"
+                            class="px-8 py-4 bg-white text-primary font-semibold rounded-xl hover:bg-surface transition-colors duration-200 flex items-center gap-2 flex-shrink-0"
+                        >
+                            <i data-lucide="trending-up" class="h-5 w-5"></i>
+                            <span>Lacak Progres</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-white border-t border-border py-4">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm text-text-tertiary">
+                <p>© 2025 MapScore. Dibuat dengan ❤️ untuk bisnis Indonesia</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        function dashboardApp() {
+            return {
+                business: {
+                    name: 'Warung Kopi Jaya',
+                    address: 'Jl. Sudirman No. 123, Jakarta Pusat',
+                    category: 'Kedai Kopi',
+                    rating: 4.5,
+                    reviewCount: 328,
+                    photoCount: 45,
+                    responseRate: 78,
+                    score: 72
+                },
+                scoreColor: '#3b82f6',
+                scoreTextColor: 'text-primary',
+                getScoreColor(score) {
+                    if (score >= 80) return '#10b981';
+                    if (score >= 60) return '#3b82f6';
+                    if (score >= 40) return '#f59e0b';
+                    return '#ef4444';
+                },
+                getScoreTextColor(score) {
+                    if (score >= 80) return 'text-success';
+                    if (score >= 60) return 'text-primary';
+                    if (score >= 40) return 'text-warning';
+                    return 'text-error';
+                },
+                suggestions: [
+                    {
+                        id: 1,
+                        title: 'Tambah Lebih Banyak Foto',
+                        description: 'Bisnis Anda memiliki 45 foto. Tambahkan minimal 20 foto lagi dari interior, eksterior, produk, dan tim Anda untuk menarik lebih banyak pelanggan.',
+                        icon: 'image',
+                        priority: 'Prioritas Tinggi',
+                        priorityClass: 'px-2 py-1 rounded-lg text-xs font-medium bg-errorLight text-error',
+                        impact: 'Dampak: +15-20% kunjungan',
+                        bgColor: 'bg-errorLight',
+                        iconColor: 'text-error'
+                    },
+                    {
+                        id: 2,
+                        title: 'Balas Ulangan Pelanggan',
+                        description: 'Tingkatkan respon Anda dari 78% ke minimal 90%. Balas semua ulasan, terutama yang negatif, untuk menunjukkan bahwa Anda peduli.',
+                        icon: 'message-circle',
+                        priority: 'Prioritas Tinggi',
+                        priorityClass: 'px-2 py-1 rounded-lg text-xs font-medium bg-errorLight text-error',
+                        impact: 'Dampak: +10-15% kepercayaan',
+                        bgColor: 'bg-errorLight',
+                        iconColor: 'text-error'
+                    },
+                    {
+                        id: 3,
+                        title: 'Update Jam Operasional',
+                        description: 'Pastikan jam operasional selalu update. Tambahkan jam khusus untuk hari libur nasional dan informasi tentang layanan delivery.',
+                        icon: 'clock',
+                        priority: 'Prioritas Sedang',
+                        priorityClass: 'px-2 py-1 rounded-lg text-xs font-medium bg-warningLight text-warning',
+                        impact: 'Dampak: Menghindari kekecewaan',
+                        bgColor: 'bg-warningLight',
+                        iconColor: 'text-warning'
+                    },
+                    {
+                        id: 4,
+                        title: 'Tambah Kategori Bisnis',
+                        description: 'Anda hanya terdaftar sebagai "Kedai Kopi". Tambahkan kategori seperti "WiFi Gratis", "Workspace", atau "Makanan Vegetarian" untuk lebih mudah ditemukan.',
+                        icon: 'tag',
+                        priority: 'Prioritas Sedang',
+                        priorityClass: 'px-2 py-1 rounded-lg text-xs font-medium bg-warningLight text-warning',
+                        impact: 'Dampak: +20-30% visibilitas',
+                        bgColor: 'bg-warningLight',
+                        iconColor: 'text-warning'
+                    },
+                    {
+                        id: 5,
+                        title: 'Aktifkan Google Posts',
+                        description: 'Posting secara rutin (2-3x per minggu) tentang promo, event, atau update bisnis. Ini akan meningkatkan engagement dan peringkat.',
+                        icon: 'newspaper',
+                        priority: 'Prioritas Sedang',
+                        priorityClass: 'px-2 py-1 rounded-lg text-xs font-medium bg-warningLight text-warning',
+                        impact: 'Dampak: +25% engagement',
+                        bgColor: 'bg-warningLight',
+                        iconColor: 'text-warning'
+                    },
+                    {
+                        id: 6,
+                        title: 'Encourage Ulasan Baru',
+                        description: 'Minta pelanggan puas untuk meninggalkan ulasan. Tampilkan QR code yang langsung ke halaman review Google Maps Anda.',
+                        icon: 'star',
+                        priority: 'Prioritas Rendah',
+                        priorityClass: 'px-2 py-1 rounded-lg text-xs font-medium bg-infoLight text-info',
+                        impact: 'Dampak: +5-10 ulasan/bulan',
+                        bgColor: 'bg-infoLight',
+                        iconColor: 'text-info'
+                    },
+                    {
+                        id: 7,
+                        title: 'Optimalkan Kata Kunci',
+                        description: 'Tambahkan kata kunci seperti "kopi terdekat", "WiFi gratis", "coworking space" dalam deskripsi bisnis untuk SEO yang lebih baik.',
+                        icon: 'search',
+                        priority: 'Prioritas Rendah',
+                        priorityClass: 'px-2 py-1 rounded-lg text-xs font-medium bg-infoLight text-info',
+                        impact: 'Dampak: +15% pencarian',
+                        bgColor: 'bg-infoLight',
+                        iconColor: 'text-info'
+                    }
+                ],
+                goBack() {
+                    window.location.href = 'select-location.html';
+                },
+                trackProgress() {
+                    alert('Fitur pelacakan progres akan segera hadir!');
+                },
+                init() {
+                    // Load business data from localStorage or use default
+                    const saved = localStorage.getItem('selectedBusiness');
+                    if (saved) {
+                        const data = JSON.parse(saved);
+                        // Generate a random score based on rating
+                        const score = Math.round((data.rating / 5) * 100);
+                        this.business = {
+                            ...data,
+                            score: score
+                        };
+                    }
+                    // Wait for Alpine to render the DOM before initializing icons
+                    this.$nextTick(() => {
+                        lucide.createIcons();
+                    });
+                }
+            }
+        }
+    </script>
+</body>
+</html>

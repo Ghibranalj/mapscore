@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pilih Lokasi Bisnis - MapScore</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind.config.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.0/dist/cdn.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        @media (max-width: 1024px) {
+            [x-cloak] { display: none !important; }
+        }
+    </style>
+</head>
+<body class="bg-surface h-screen overflow-hidden" x-data="locationApp()">
+    <div class="min-h-screen flex flex-col">
+        <!-- Header -->
+        <header class="bg-white border-b border-border shadow-sm">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="h-10 w-10 bg-gradient-to-br from-primary to-secondary rounded-xl flex items-center justify-center">
+                            <i data-lucide="map-pin" class="h-5 w-5 text-white"></i>
+                        </div>
+                        <h1 class="text-2xl font-bold text-text-primary">
+                            <span class="gradient-text">MapScore</span>
+                        </h1>
+                    </div>
+                    <div class="flex items-center gap-2 text-sm text-text-secondary">
+                        <i data-lucide="user" class="h-4 w-4"></i>
+                        <span>user@gmail.com</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="max-w-4xl mx-auto">
+                <!-- Page Title -->
+                <div class="mb-8 fade-in">
+                    <h2 class="text-3xl font-bold text-text-primary mb-2">
+                        Pilih Lokasi Bisnis
+                    </h2>
+                    <p class="text-text-secondary text-lg">
+                        Pilih bisnis yang ingin Anda analisis
+                    </p>
+                </div>
+
+                <!-- Business List -->
+                <div class="space-y-4">
+                    <template x-for="business in businesses" :key="business.id">
+                        <div class="bg-white rounded-xl shadow-md border border-border p-6 card-hover fade-in">
+                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                                <!-- Business Info -->
+                                <div class="flex-1">
+                                    <div class="flex items-start gap-4">
+                                        <!-- Icon -->
+                                        <div class="flex-shrink-0">
+                                            <div class="h-14 w-14 bg-primaryLight rounded-xl flex items-center justify-center">
+                                                <i :data-lucide="business.icon" class="h-7 w-7 text-primary"></i>
+                                            </div>
+                                        </div>
+
+                                        <!-- Details -->
+                                        <div class="flex-1">
+                                            <h3 class="text-xl font-semibold text-text-primary mb-1" x-text="business.name"></h3>
+                                            <p class="text-text-secondary text-sm mb-3" x-text="business.address"></p>
+
+                                            <!-- Rating and Stats -->
+                                            <div class="flex flex-wrap items-center gap-4 text-sm">
+                                                <div class="flex items-center gap-1">
+                                                    <i data-lucide="star" class="h-4 w-4 fill-warning text-warning"></i>
+                                                    <i data-lucide="star" class="h-4 w-4 fill-warning text-warning"></i>
+                                                    <i data-lucide="star" class="h-4 w-4 fill-warning text-warning"></i>
+                                                    <i data-lucide="star" class="h-4 w-4 fill-warning text-warning"></i>
+                                                    <i data-lucide="star" class="h-4 w-4" :class="business.rating >= 5 ? 'fill-warning text-warning' : 'text-border'"></i>
+                                                    <span class="ml-1 font-medium text-text-primary" x-text="business.rating"></span>
+                                                    <span class="text-text-tertiary" x-text="`(${business.reviewCount} ulasan)`"></span>
+                                                </div>
+                                                <div class="flex items-center gap-1 text-text-secondary">
+                                                    <i data-lucide="map-pin" class="h-4 w-4"></i>
+                                                    <span x-text="business.category"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Action Button -->
+                                <div class="flex-shrink-0">
+                                    <button
+                                        @click="selectBusiness(business)"
+                                        class="w-full sm:w-auto px-6 py-3 bg-primary text-white font-medium rounded-xl hover:bg-primaryHover transition-colors duration-200 flex items-center justify-center gap-2"
+                                    >
+                                        <i data-lucide="check-circle" class="h-5 w-5"></i>
+                                        <span>Pilih</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+
+                <!-- Help Text -->
+                <div class="mt-8 p-4 bg-infoLight rounded-xl border border-info">
+                    <div class="flex items-start gap-3">
+                        <i data-lucide="info" class="h-5 w-5 text-info flex-shrink-0 mt-0.5"></i>
+                        <div class="text-sm">
+                            <p class="font-medium text-text-primary mb-1">Tidak menemukan bisnis Anda?</p>
+                            <p class="text-text-secondary">Pastikan bisnis Anda sudah terdaftar di Google Maps dan Anda memiliki akses sebagai pemilik atau pengelola.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function locationApp() {
+            return {
+                businesses: [
+                    {
+                        id: 1,
+                        name: 'Warung Kopi Jaya',
+                        address: 'Jl. Sudirman No. 123, Jakarta Pusat',
+                        category: 'Kedai Kopi',
+                        icon: 'coffee',
+                        rating: 4.5,
+                        reviewCount: 328,
+                        photoCount: 45,
+                        responseRate: 78
+                    },
+                    {
+                        id: 2,
+                        name: 'Restoran Padang Sederhana',
+                        address: 'Jl. Gatot Subroto No. 456, Jakarta Selatan',
+                        category: 'Restoran',
+                        icon: 'utensils',
+                        rating: 4.7,
+                        reviewCount: 892,
+                        photoCount: 128,
+                        responseRate: 92
+                    },
+                    {
+                        id: 3,
+                        name: 'Toko Elektronik Maju',
+                        address: 'Jl. MH Thamrin No. 789, Jakarta Pusat',
+                        category: 'Toko Elektronik',
+                        icon: 'tv',
+                        rating: 4.2,
+                        reviewCount: 156,
+                        photoCount: 23,
+                        responseRate: 45
+                    },
+                    {
+                        id: 4,
+                        name: 'Bengkel Motor Sejahtera',
+                        address: 'Jl. Ahmad Yani No. 321, Jakarta Timur',
+                        category: 'Bengkel',
+                        icon: 'wrench',
+                        rating: 4.6,
+                        reviewCount: 234,
+                        photoCount: 67,
+                        responseRate: 88
+                    }
+                ],
+                selectBusiness(business) {
+                    // Store selected business and redirect to dashboard
+                    localStorage.setItem('selectedBusiness', JSON.stringify(business));
+                    window.location.href = 'dashboard.html';
+                },
+                init() {
+                    // Wait for Alpine to render the DOM before initializing icons
+                    this.$nextTick(() => {
+                        lucide.createIcons();
+                    });
+                }
+            }
+        }
+    </script>
+</body>
+</html>

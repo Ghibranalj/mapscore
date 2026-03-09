@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisis Bisnis - MapScore</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind.config.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.0/dist/cdn.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        @media (max-width: 1024px) {
+            [x-cloak] { display: none !important; }
+        }
+
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(#3b82f6 72%, #e2e8f0 0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .score-circle::before {
+            content: '';
+            position: absolute;
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: white;
+        }
+
+        .score-value {
+            position: relative;
+            z-index: 1;
+            font-size: 3.5rem;
+            font-weight: bold;
+            line-height: 1;
+        }
+
+        .detailed-content {
+            white-space: pre-line;
+        }
+    </style>
+</head>
+<body class="bg-surface min-h-screen" x-data="{ expanded: {} }">
+    <div class="min-h-screen flex flex-col">
+        <!-- Header -->
+        <header class="bg-white border-b border-border shadow-sm">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="h-10 w-10 bg-gradient-to-br from-primary to-secondary rounded-xl flex items-center justify-center">
+                            <i data-lucide="map-pin" class="h-5 w-5 text-white"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-xl font-bold text-text-primary">
+                                <span class="gradient-text">MapScore</span>
+                            </h1>
+                            <p class="text-xs text-text-tertiary">Warung Kopi Jaya</p>
+                        </div>
+                    </div>
+                    <a href="select-location.html" class="flex items-center gap-2 px-4 py-2 text-text-secondary hover:text-text-primary hover:bg-surface2 rounded-lg transition-colors">
+                        <i data-lucide="arrow-left" class="h-4 w-4"></i>
+                        <span class="text-sm">Ganti Bisnis</span>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="max-w-6xl mx-auto">
+                <!-- Page Title -->
+                <div class="mb-8 fade-in">
+                    <h2 class="text-3xl font-bold text-text-primary mb-2">
+                        Analisis Performa Bisnis
+                    </h2>
+                    <p class="text-text-secondary text-lg">
+                        Saran personal untuk meningkatkan skor Google Maps Anda
+                    </p>
+                </div>
+
+                <!-- Score Overview -->
+                <div class="bg-white rounded-2xl shadow-lg border border-border p-8 mb-6 fade-in">
+                    <div class="flex flex-col lg:flex-row items-center gap-8">
+                        <!-- Score Circle -->
+                        <div class="flex-shrink-0">
+                            <div class="score-circle">
+                                <div class="text-center">
+                                    <div class="score-value text-primary">72</div>
+                                    <div class="text-sm text-text-tertiary mt-1">dari 100</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Score Details -->
+                        <div class="flex-1 w-full">
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                <!-- Rating -->
+                                <div class="text-center md:text-left">
+                                    <div class="flex items-center justify-center md:justify-start gap-2 mb-2">
+                                        <i data-lucide="star" class="h-5 w-5 text-warning fill-warning"></i>
+                                        <span class="text-2xl font-bold text-text-primary">4.5</span>
+                                    </div>
+                                    <p class="text-sm text-text-secondary">Rating Rata-rata</p>
+                                    <p class="text-xs text-text-tertiary mt-1">328 ulasan</p>
+                                </div>
+
+                                <!-- Photos -->
+                                <div class="text-center md:text-left">
+                                    <div class="flex items-center justify-center md:justify-start gap-2 mb-2">
+                                        <i data-lucide="image" class="h-5 w-5 text-primary"></i>
+                                        <span class="text-2xl font-bold text-text-primary">45</span>
+                                    </div>
+                                    <p class="text-sm text-text-secondary">Foto Bisnis</p>
+                                    <p class="text-xs text-text-tertiary text-warning mt-1">Perlu ditambah</p>
+                                </div>
+
+                                <!-- Response Rate -->
+                                <div class="text-center md:text-left">
+                                    <div class="flex items-center justify-center md:justify-start gap-2 mb-2">
+                                        <i data-lucide="message-circle" class="h-5 w-5 text-success"></i>
+                                        <span class="text-2xl font-bold text-text-primary">78%</span>
+                                    </div>
+                                    <p class="text-sm text-text-secondary">Tingkat Respon</p>
+                                    <p class="text-xs text-text-tertiary text-warning mt-1">Perlu ditingkatkan</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Suggestions -->
+                <div class="mb-6 fade-in">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="h-10 w-10 bg-gradient-to-br from-secondary to-secondaryLight rounded-xl flex items-center justify-center">
+                            <i data-lucide="sparkles" class="h-5 w-5 text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-text-primary">Saran AI</h3>
+                            <p class="text-sm text-text-tertiary">Rekomendasi personal untuk Warung Kopi Jaya</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <!-- Suggestion 1 -->
+                        <div class="bg-white rounded-xl shadow-md border border-border overflow-hidden fade-in">
+                            <div
+                                class="p-5 cursor-pointer hover:bg-surface transition-colors"
+                                @click="expanded[1] = !expanded[1]"
+                            >
+                                <div class="flex items-start gap-4">
+                                    <div class="flex-shrink-0">
+                                        <div class="h-12 w-12 rounded-xl flex items-center justify-center bg-errorLight">
+                                            <i data-lucide="image" class="h-6 w-6 text-error"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="flex items-center justify-between mb-2">
+                                            <h4 class="font-semibold text-text-primary text-lg">Tambah 35 Foto Lagi</h4>
+                                            <i data-lucide="chevron-down" class="h-5 w-5 text-text-tertiary transition-transform" :class="expanded[1] ? 'rotate-180' : ''"></i>
+                                        </div>
+                                        <p class="text-sm text-text-secondary mb-3">Warung Kopi Jaya memiliki 45 foto. Top competitor di Jakarta Pusat memiliki rata-rata 80+ foto.</p>
+                                        <div class="flex items-center gap-2 flex-wrap">
+                                            <span class="px-2 py-1 rounded-lg text-xs font-medium bg-errorLight text-error">Prioritas Tinggi</span>
+                                            <span class="text-xs text-text-tertiary">Dampak: +15-20% kunjungan</span>
+                                            <span class="text-xs text-primary font-medium ml-auto">Klik untuk detail</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div x-show="expanded[1]" x-transition class="border-t border-border bg-surface p-6">
+                                <div class="space-y-6 max-w-2xl mx-auto">
+
+                                    <!-- Performance Gap Card -->
+                                    <div class="bg-white rounded-lg border border-border p-4 mb-4">
+                                        <h4 class="text-sm font-semibold text-text-primary mb-3">Performa Foto</h4>
+                                        <div class="grid grid-cols-3 gap-4 text-center">
+                                            <div>
+                                                <div class="text-2xl font-bold text-error">45</div>
+                                                <div class="text-xs text-text-tertiary">Bisnis Anda</div>
+                                            </div>
+                                            <div>
+                                                <div class="text-2xl font-bold text-success">80-100</div>
+                                                <div class="text-xs text-text-tertiary">Kompetitor Teratas</div>
+                                            </div>
+                                            <div>
+                                                <div class="text-2xl font-bold text-warning">-35</div>
+                                                <div class="text-xs text-text-tertiary">Selisih</div>
+                                            </div>
+                                        </div>
+                                        <div class="mt-4 pt-4 border-t border-border text-center">
+                                            <p class="text-sm font-medium text-text-primary">Tambah <span class="font-bold text-primary">35 foto lagi</span> untuk mencapai rentang kompetitif</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Current Situation -->
+                                    <div>
+                                        <h4 class="text-sm font-semibold text-text-primary mb-3">Kondisi Saat Ini</h4>
+                                        <ul class="space-y-2 text-sm text-text-secondary leading-relaxed">
+                                            <li class="flex items-start gap-2">
+                                                <span class="text-primary mt-0.5">•</span>
+                                                <span>Anda memiliki <span class="font-bold text-text-primary">45 foto</span> di listing</span>
+                                            </li>
+                                            <li class="flex items-start gap-2">
+                                                <span class="text-primary mt-0.5">•</span>
+                                                <span>Kedai kopi terdekat rata-rata memiliki <span class="font-bold text-text-primary">80-100 foto</span></span>
+                                            </li>
+                                            <li class="flex items-start gap-2">
+                                                <span class="text-primary mt-0.5">•</span>
+                                                <span>Listing Anda terlihat <span class="font-bold text-text-primary">kurang aktif dibanding kompetitor</span></span>
+                                            </li>
+                                        </ul>
+                                        <p class="mt-3 text-sm text-text-secondary leading-relaxed">Pelanggan sering memeriksa foto sebelum berkunjung. Lebih banyak foto meningkatkan kepercayaan dan kunjungan.</p>
+                                    </div>
+
+                                    <!-- Ideal Standard -->
+                                    <div>
+                                        <h4 class="text-sm font-semibold text-text-primary mb-3">Kombinasi Foto Ideal (<span class="font-bold">90 foto</span>)</h4>
+                                        <div class="space-y-3">
+                                            <div>
+                                                <div class="flex justify-between text-sm mb-1">
+                                                    <span class="text-text-secondary">Interior</span>
+                                                    <span class="font-medium text-text-primary">35%</span>
+                                                </div>
+                                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                                    <div class="bg-primary h-2 rounded-full" style="width: 35%"></div>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <div class="flex justify-between text-sm mb-1">
+                                                    <span class="text-text-secondary">Menu / Produk</span>
+                                                    <span class="font-medium text-text-primary">30%</span>
+                                                </div>
+                                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                                    <div class="bg-primary h-2 rounded-full" style="width: 30%"></div>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <div class="flex justify-between text-sm mb-1">
+                                                    <span class="text-text-secondary">Eksterior</span>
+                                                    <span class="font-medium text-text-primary">20%</span>
+                                                </div>
+                                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                                    <div class="bg-primary h-2 rounded-full" style="width: 20%"></div>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <div class="flex justify-between text-sm mb-1">
+                                                    <span class="text-text-secondary">Tim / Staf</span>
+                                                    <span class="font-medium text-text-primary">10%</span>
+                                                </div>
+                                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                                    <div class="bg-primary h-2 rounded-full" style="width: 10%"></div>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <div class="flex justify-between text-sm mb-1">
+                                                    <span class="text-text-secondary">Momen pelanggan</span>
+                                                    <span class="font-medium text-text-primary">5%</span>
+                                                </div>
+                                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                                    <div class="bg-primary h-2 rounded-full" style="width: 5%"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Action Checklist -->
+                                    <div>
+                                        <h4 class="text-sm font-semibold text-text-primary mb-3">Rencana Tindakan</h4>
+                                        <div class="space-y-2">
+                                            <div class="flex items-start gap-3 p-3 bg-white rounded-lg border border-border hover:border-primary transition-colors">
+                                                <div class="flex-shrink-0 w-5 h-5 border-2 border-border rounded-md"></div>
+                                                <div class="flex-1">
+                                                    <p class="text-sm font-medium text-text-primary">Unggah <span class="font-bold">15 foto interior</span></p>
+                                                    <p class="text-xs text-text-tertiary mt-1">Waktu terbaik: 10-11 pagi saat pencahayaan bagus</p>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-start gap-3 p-3 bg-white rounded-lg border border-border hover:border-primary transition-colors">
+                                                <div class="flex-shrink-0 w-5 h-5 border-2 border-border rounded-md"></div>
+                                                <div class="flex-1">
+                                                    <p class="text-sm font-medium text-text-primary">Unggah <span class="font-bold">20 foto produk</span></p>
+                                                    <p class="text-xs text-text-tertiary mt-1">Tampilkan minuman signature dan makanan dari berbagai sudut</p>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-start gap-3 p-3 bg-white rounded-lg border border-border hover:border-primary transition-colors">
+                                                <div class="flex-shrink-0 w-5 h-5 border-2 border-border rounded-md"></div>
+                                                <div class="flex-1">
+                                                    <p class="text-sm font-medium text-text-primary">Unggah <span class="font-bold">10 foto eksterior</span></p>
+                                                    <p class="text-xs text-text-tertiary mt-1">Pintu masuk, papan nama, dan tampilan jalan</p>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-start gap-3 p-3 bg-white rounded-lg border border-border hover:border-primary transition-colors">
+                                                <div class="flex-shrink-0 w-5 h-5 border-2 border-border rounded-md"></div>
+                                                <div class="flex-1">
+                                                    <p class="text-sm font-medium text-text-primary">Tambah <span class="font-bold">5-7 foto staf</span></p>
+                                                    <p class="text-xs text-text-tertiary mt-1">Perkenalkan barista dan tim Anda</p>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-start gap-3 p-3 bg-white rounded-lg border border-border hover:border-primary transition-colors">
+                                                <div class="flex-shrink-0 w-5 h-5 border-2 border-border rounded-md"></div>
+                                                <div class="flex-1">
+                                                    <p class="text-sm font-medium text-text-primary">Rutin mingguan: Unggah <span class="font-bold">3-5 foto baru per minggu</span></p>
+                                                    <p class="text-xs text-text-tertiary mt-1">Setel pengingat setiap Senin jam 10 pagi</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Suggestion 2 -->
+                        <div class="bg-white rounded-xl shadow-md border border-border overflow-hidden fade-in">
+                            <div
+                                class="p-5 cursor-pointer hover:bg-surface transition-colors"
+                                @click="expanded[2] = !expanded[2]"
+                            >
+                                <div class="flex items-start gap-4">
+                                    <div class="flex-shrink-0">
+                                        <div class="h-12 w-12 rounded-xl flex items-center justify-center bg-errorLight">
+                                            <i data-lucide="message-circle" class="h-6 w-6 text-error"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="flex items-center justify-between mb-2">
+                                            <h4 class="font-semibold text-text-primary text-lg">Balas 72 Ulasan Tertinggal</h4>
+                                            <i data-lucide="chevron-down" class="h-5 w-5 text-text-tertiary transition-transform" :class="expanded[2] ? 'rotate-180' : ''"></i>
+                                        </div>
+                                        <p class="text-sm text-text-secondary mb-3">Tingkat respon 78%. 72 ulasan pelanggan belum dibalas, termasuk ulasan negatif yang perlu perhatian.</p>
+                                        <div class="flex items-center gap-2 flex-wrap">
+                                            <span class="px-2 py-1 rounded-lg text-xs font-medium bg-errorLight text-error">Prioritas Tinggi</span>
+                                            <span class="text-xs text-text-tertiary">Dampak: +10-15% kepercayaan</span>
+                                            <span class="text-xs text-primary font-medium ml-auto">Klik untuk detail</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div x-show="expanded[2]" x-transition class="border-t border-border bg-surface p-6">
+                                <div class="space-y-6 max-w-2xl mx-auto">
+
+                                    <!-- Performance Gap Card -->
+                                    <div class="bg-white rounded-lg border border-border p-4 mb-4">
+                                        <h4 class="text-sm font-semibold text-text-primary mb-3">Performa Respon Ulasan</h4>
+                                        <div class="grid grid-cols-3 gap-4 text-center">
+                                            <div>
+                                                <div class="text-2xl font-bold text-error">78%</div>
+                                                <div class="text-xs text-text-tertiary">Bisnis Anda</div>
+                                            </div>
+                                            <div>
+                                                <div class="text-2xl font-bold text-success">95%+</div>
+                                                <div class="text-xs text-text-tertiary">Kompetitor Teratas</div>
+                                            </div>
+                                            <div>
+                                                <div class="text-2xl font-bold text-warning">-17%</div>
+                                                <div class="text-xs text-text-tertiary">Selisih</div>
+                                            </div>
+                                        </div>
+                                        <div class="mt-4 pt-4 border-t border-border text-center">
+                                            <p class="text-sm font-medium text-text-primary">Balas <span class="font-bold text-primary">72 ulasan tertinggal</span> untuk mencapai standar industri</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Current Situation -->
+                                    <div>
+                                        <h4 class="text-sm font-semibold text-text-primary mb-3">Kondisi Saat Ini</h4>
+                                        <ul class="space-y-2 text-sm text-text-secondary leading-relaxed">
+                                            <li class="flex items-start gap-2">
+                                                <span class="text-primary mt-0.5">•</span>
+                                                <span>Tingkat respon <span class="font-bold text-text-primary">78%</span> (<span class="font-bold text-text-primary">72 ulasan</span> belum dibalas)</span>
+                                            </li>
+                                            <li class="flex items-start gap-2">
+                                                <span class="text-primary mt-0.5">•</span>
+                                                <span>Perkiraan <span class="font-bold text-text-primary">15-20% ulasan negatif</span> memerlukan perhatian segera</span>
+                                            </li>
+                                            <li class="flex items-start gap-2">
+                                                <span class="text-primary mt-0.5">•</span>
+                                                <span>Bisnis dengan respon <span class="font-bold text-text-primary">90%+</span> mendapat <span class="font-bold text-text-primary">23% lebih banyak kepercayaan</span></span>
+                                            </li>
+                                        </ul>
+                                        <p class="mt-3 text-sm text-text-secondary leading-relaxed">Membalas ulasan menunjukkan Google bahwa bisnis Anda aktif dan peduli pelanggan.</p>
+                                    </div>
+
+                                    <!-- Ideal Standard -->
+                                    <div>
+                                        <h4 class="text-sm font-semibold text-text-primary mb-3">Standar Waktu Respon</h4>
+                                        <div class="space-y-3">
+                                            <div>
+                                                <div class="flex justify-between text-sm mb-1">
+                                                    <span class="text-text-secondary">Ulasan 1-2 bintang (kritik)</span>
+                                                    <span class="font-medium text-error">≤ 12 jam</span>
+                                                </div>
+                                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                                    <div class="bg-error h-2 rounded-full" style="width: 100%"></div>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <div class="flex justify-between text-sm mb-1">
+                                                    <span class="text-text-secondary">Ulasan 3 bintang</span>
+                                                    <span class="font-medium text-warning">≤ 24 jam</span>
+                                                </div>
+                                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                                    <div class="bg-warning h-2 rounded-full" style="width: 50%"></div>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <div class="flex justify-between text-sm mb-1">
+                                                    <span class="text-text-secondary">Ulasan 4-5 bintang (positif)</span>
+                                                    <span class="font-medium text-success">≤ 48 jam</span>
+                                                </div>
+                                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                                    <div class="bg-success h-2 rounded-full" style="width: 25%"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Action Checklist -->
+                                    <div>
+                                        <h4 class="text-sm font-semibold text-text-primary mb-3">Rencana Tindakan</h4>
+                                        <div class="space-y-2">
+                                            <div class="flex items-start gap-3 p-3 bg-white rounded-lg border border-border hover:border-primary transition-colors">
+                                                <div class="flex-shrink-0 w-5 h-5 border-2 border-border rounded-md"></div>
+                                                <div class="flex-1">
+                                                    <p class="text-sm font-medium text-text-primary"><span class="font-bold">HARI 1-2:</span> Balas semua ulasan 1-2 bintang dengan empati</p>
+                                                    <p class="text-xs text-text-tertiary mt-1">Template: "Terima kasih feedbacknya [nama]. Kami mohon maaf atas pengalaman yang kurang menyenangkan..."</p>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-start gap-3 p-3 bg-white rounded-lg border border-border hover:border-primary transition-colors">
+                                                <div class="flex-shrink-0 w-5 h-5 border-2 border-border rounded-md"></div>
+                                                <div class="flex-1">
+                                                    <p class="text-sm font-medium text-text-primary"><span class="font-bold">HARI 3-5:</span> Balas <span class="font-bold">20 ulasan 3-4 bintang</span></p>
+                                                    <p class="text-xs text-text-tertiary mt-1">Akui dan terima feedback mereka</p>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-start gap-3 p-3 bg-white rounded-lg border border-border hover:border-primary transition-colors">
+                                                <div class="flex-shrink-0 w-5 h-5 border-2 border-border rounded-md"></div>
+                                                <div class="flex-1">
+                                                    <p class="text-sm font-medium text-text-primary"><span class="font-bold">HARI 6-7:</span> Balas sisa ulasan positif</p>
+                                                    <p class="text-xs text-text-tertiary mt-1">Gunakan ucapan terima kasih yang dipersonalisasi</p>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-start gap-3 p-3 bg-white rounded-lg border border-border hover:border-primary transition-colors">
+                                                <div class="flex-shrink-0 w-5 h-5 border-2 border-border rounded-md"></div>
+                                                <div class="flex-1">
+                                                    <p class="text-sm font-medium text-text-primary"><span class="font-bold">Ke depan:</span> Cek dan balas ulasan baru setiap hari sebelum tutup</p>
+                                                    <p class="text-xs text-text-tertiary mt-1">Set pengingat di HP jam 9 malam setiap hari</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Suggestion 3 -->
+                        <div class="bg-white rounded-xl shadow-md border border-border overflow-hidden fade-in">
+                            <div
+                                class="p-5 cursor-pointer hover:bg-surface transition-colors"
+                                @click="expanded[3] = !expanded[3]"
+                            >
+                                <div class="flex items-start gap-4">
+                                    <div class="flex-shrink-0">
+                                        <div class="h-12 w-12 rounded-xl flex items-center justify-center bg-warningLight">
+                                            <i data-lucide="star" class="h-6 w-6 text-warning"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="flex items-center justify-between mb-2">
+                                            <h4 class="font-semibold text-text-primary text-lg">Tingkatkan Rating ke 4.8</h4>
+                                            <i data-lucide="chevron-down" class="h-5 w-5 text-text-tertiary transition-transform" :class="expanded[3] ? 'rotate-180' : ''"></i>
+                                        </div>
+                                        <p class="text-sm text-text-secondary mb-3">Rating 4.5 sudah bagus, tapi masih di bawah top 3 kompetitor di Jakarta Pusat yang memiliki rating 4.8-5.0.</p>
+                                        <div class="flex items-center gap-2 flex-wrap">
+                                            <span class="px-2 py-1 rounded-lg text-xs font-medium bg-warningLight text-warning">Prioritas Sedang</span>
+                                            <span class="text-xs text-text-tertiary">Dampak: +25-30% klik</span>
+                                            <span class="text-xs text-primary font-medium ml-auto">Klik untuk detail</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div x-show="expanded[3]" x-transition class="border-t border-border bg-surface p-6">
+                                <div class="space-y-6 max-w-2xl mx-auto">
+
+                                    <!-- Performance Gap Card -->
+                                    <div class="bg-white rounded-lg border border-border p-4 mb-4">
+                                        <h4 class="text-sm font-semibold text-text-primary mb-3">Performa Rating</h4>
+                                        <div class="grid grid-cols-3 gap-4 text-center">
+                                            <div>
+                                                <div class="text-2xl font-bold text-error">4.5</div>
+                                                <div class="text-xs text-text-tertiary">Bisnis Anda</div>
+                                            </div>
+                                            <div>
+                                                <div class="text-2xl font-bold text-success">4.8-5.0</div>
+                                                <div class="text-xs text-text-tertiary">Kompetitor Teratas</div>
+                                            </div>
+                                            <div>
+                                                <div class="text-2xl font-bold text-warning">-0.3</div>
+                                                <div class="text-xs text-text-tertiary">Selisih</div>
+                                            </div>
+                                        </div>
+                                        <div class="mt-4 pt-4 border-t border-border text-center">
+                                            <p class="text-sm font-medium text-text-primary">Dapatkan <span class="font-bold text-primary">50 ulasan 5 bintang</span> untuk mencapai rating <span class="font-bold text-success">4.7</span></p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Current Situation -->
+                                    <div>
+                                        <h4 class="text-sm font-semibold text-text-primary mb-3">Kondisi Saat Ini</h4>
+                                        <ul class="space-y-2 text-sm text-text-secondary leading-relaxed">
+                                            <li class="flex items-start gap-2">
+                                                <span class="text-primary mt-0.5">•</span>
+                                                <span>Rating <span class="font-bold text-text-primary">4.5</span> dari <span class="font-bold text-text-primary">328 ulasan</span></span>
+                                            </li>
+                                            <li class="flex items-start gap-2">
+                                                <span class="text-primary mt-0.5">•</span>
+                                                <span>Top 3 kompetitor memiliki rating <span class="font-bold text-text-primary">4.8-5.0</span></span>
+                                            </li>
+                                            <li class="flex items-start gap-2">
+                                                <span class="text-primary mt-0.5">•</span>
+                                                <span>Pelanggan cenderung memilih bisnis dengan rating minimal <span class="font-bold text-text-primary">4.7</span></span>
+                                            </li>
+                                        </ul>
+                                        <p class="mt-3 text-sm text-text-secondary leading-relaxed">Gap 0.3 mungkin terlihat kecil, tapi sangat berpengaruh pada peringkat Google Maps.</p>
+                                    </div>
+
+                                    <!-- Ideal Standard -->
+                                    <div>
+                                        <h4 class="text-sm font-semibold text-text-primary mb-3">Perbandingan Rating</h4>
+                                        <div class="space-y-3">
+                                            <div class="flex items-center justify-between p-3 bg-white rounded-lg border border-border">
+                                                <div class="flex items-center gap-2">
+                                                    <i data-lucide="star" class="h-4 w-4 fill-warning text-warning"></i>
+                                                    <i data-lucide="star" class="h-4 w-4 fill-warning text-warning"></i>
+                                                    <i data-lucide="star" class="h-4 w-4 fill-warning text-warning"></i>
+                                                    <i data-lucide="star" class="h-4 w-4 fill-warning text-warning"></i>
+                                                    <i data-lucide="star" class="h-4 w-4 fill-warning text-warning"></i>
+                                                    <span class="text-sm font-medium ml-2">4.5</span>
+                                                </div>
+                                                <span class="text-xs text-text-tertiary">Bisnis Anda</span>
+                                            </div>
+                                            <div class="flex items-center justify-between p-3 bg-white rounded-lg border border-border">
+                                                <div class="flex items-center gap-2">
+                                                    <i data-lucide="star" class="h-4 w-4 fill-success text-success"></i>
+                                                    <i data-lucide="star" class="h-4 w-4 fill-success text-success"></i>
+                                                    <i data-lucide="star" class="h-4 w-4 fill-success text-success"></i>
+                                                    <i data-lucide="star" class="h-4 w-4 fill-success text-success"></i>
+                                                    <i data-lucide="star" class="h-4 w-4 fill-success text-success"></i>
+                                                    <span class="text-sm font-medium ml-2">4.7</span>
+                                                </div>
+                                                <span class="text-xs text-success font-medium">Target</span>
+                                            </div>
+                                            <div class="flex items-center justify-between p-3 bg-white rounded-lg border border-border">
+                                                <div class="flex items-center gap-2">
+                                                    <i data-lucide="star" class="h-4 w-4 fill-success text-success"></i>
+                                                    <i data-lucide="star" class="h-4 w-4 fill-success text-success"></i>
+                                                    <i data-lucide="star" class="h-4 w-4 fill-success text-success"></i>
+                                                    <i data-lucide="star" class="h-4 w-4 fill-success text-success"></i>
+                                                    <i data-lucide="star" class="h-4 w-4 fill-success text-success"></i>
+                                                    <span class="text-sm font-medium ml-2">4.8-5.0</span>
+                                                </div>
+                                                <span class="text-xs text-text-tertiary">Top Kompetitor</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Action Checklist -->
+                                    <div>
+                                        <h4 class="text-sm font-semibold text-text-primary mb-3">Rencana Tindakan</h4>
+                                        <div class="space-y-2">
+                                            <div class="flex items-start gap-3 p-3 bg-white rounded-lg border border-border hover:border-primary transition-colors">
+                                                <div class="flex-shrink-0 w-5 h-5 border-2 border-border rounded-md"></div>
+                                                <div class="flex-1">
+                                                    <p class="text-sm font-medium text-text-primary">Buat <span class="font-bold">QR Code Google Maps</span></p>
+                                                    <p class="text-xs text-text-tertiary mt-1">Tempel di setiap meja, receipt, dan pintu keluar dengan desain menarik</p>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-start gap-3 p-3 bg-white rounded-lg border border-border hover:border-primary transition-colors">
+                                                <div class="flex-shrink-0 w-5 h-5 border-2 border-border rounded-md"></div>
+                                                <div class="flex-1">
+                                                    <p class="text-sm font-medium text-text-primary"><span class="font-bold">Timing request:</span> Minta review SAAT pelanggan terlihat senang</p>
+                                                    <p class="text-xs text-text-tertiary mt-1">Setelah selesai makan/minum, saat tertawa, atau saat memuji makanan</p>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-start gap-3 p-3 bg-white rounded-lg border border-border hover:border-primary transition-colors">
+                                                <div class="flex-shrink-0 w-5 h-5 border-2 border-border rounded-md"></div>
+                                                <div class="flex-1">
+                                                    <p class="text-sm font-medium text-text-primary"><span class="font-bold">Insentif etis:</span> Free refill atau diskon 10%</p>
+                                                    <p class="text-xs text-text-tertiary mt-1">Untuk pelanggan yang menulis review Google Maps</p>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-start gap-3 p-3 bg-white rounded-lg border border-border hover:border-primary transition-colors">
+                                                <div class="flex-shrink-0 w-5 h-5 border-2 border-border rounded-md"></div>
+                                                <div class="flex-1">
+                                                    <p class="text-sm font-medium text-text-primary"><span class="font-bold">Follow up WhatsApp:</span> Kirim pesan 2 hari setelah kunjungan</p>
+                                                    <p class="text-xs text-text-tertiary mt-1">"Kami sangat menghargai review Anda di Google"</p>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-start gap-3 p-3 bg-white rounded-lg border border-border hover:border-primary transition-colors">
+                                                <div class="flex-shrink-0 w-5 h-5 border-2 border-border rounded-md"></div>
+                                                <div class="flex-1">
+                                                    <p class="text-sm font-medium text-text-primary"><span class="font-bold">Target 30 hari:</span> Dapatkan <span class="font-bold">20 review 5 bintang</span></p>
+                                                    <p class="text-xs text-text-tertiary mt-1">Ini akan menaikkan rating ke ~4.65</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Suggestion 4 -->
+                        <div class="bg-white rounded-xl shadow-md border border-border overflow-hidden fade-in">
+                            <div
+                                class="p-5 cursor-pointer hover:bg-surface transition-colors"
+                                @click="expanded[4] = !expanded[4]"
+                            >
+                                <div class="flex items-start gap-4">
+                                    <div class="flex-shrink-0">
+                                        <div class="h-12 w-12 rounded-xl flex items-center justify-center bg-warningLight">
+                                            <i data-lucide="tag" class="h-6 w-6 text-warning"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="flex items-center justify-between mb-2">
+                                            <h4 class="font-semibold text-text-primary text-lg">Tambah 5+ Kategori Google Bisnis</h4>
+                                            <i data-lucide="chevron-down" class="h-5 w-5 text-text-tertiary transition-transform" :class="expanded[4] ? 'rotate-180' : ''"></i>
+                                        </div>
+                                        <p class="text-sm text-text-secondary mb-3">Warung Kopi Jaya hanya terdaftar sebagai "Kedai Kopi". Tambahkan kategori seperti "WiFi Gratis" untuk muncul di lebih banyak pencarian.</p>
+                                        <div class="flex items-center gap-2 flex-wrap">
+                                            <span class="px-2 py-1 rounded-lg text-xs font-medium bg-warningLight text-warning">Prioritas Sedang</span>
+                                            <span class="text-xs text-text-tertiary">Dampak: +20-30% visibilitas</span>
+                                            <span class="text-xs text-primary font-medium ml-auto">Klik untuk detail</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div x-show="expanded[4]" x-transition class="border-t border-border bg-surface p-6">
+                                <div class="space-y-6 max-w-2xl mx-auto">
+
+                                    <!-- Performance Gap Card -->
+                                    <div class="bg-white rounded-lg border border-border p-4 mb-4">
+                                        <h4 class="text-sm font-semibold text-text-primary mb-3">Jumlah Kategori</h4>
+                                        <div class="grid grid-cols-3 gap-4 text-center">
+                                            <div>
+                                                <div class="text-2xl font-bold text-error">1</div>
+                                                <div class="text-xs text-text-tertiary">Bisnis Anda</div>
+                                            </div>
+                                            <div>
+                                                <div class="text-2xl font-bold text-success">6-8</div>
+                                                <div class="text-xs text-text-tertiary">Kompetitor Teratas</div>
+                                            </div>
+                                            <div>
+                                                <div class="text-2xl font-bold text-warning">-5 to -7</div>
+                                                <div class="text-xs text-text-tertiary">Selisih</div>
+                                            </div>
+                                        </div>
+                                        <div class="mt-4 pt-4 border-t border-border text-center">
+                                            <p class="text-sm font-medium text-text-primary">Tambah <span class="font-bold text-primary">5 kategori</span> untuk meningkatkan visibilitas <span class="font-bold text-success">3x lebih banyak</span></p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Current Situation -->
+                                    <div>
+                                        <h4 class="text-sm font-semibold text-text-primary mb-3">Kondisi Saat Ini</h4>
+                                        <ul class="space-y-2 text-sm text-text-secondary leading-relaxed">
+                                            <li class="flex items-start gap-2">
+                                                <span class="text-primary mt-0.5">•</span>
+                                                <span>Hanya memiliki <span class="font-bold text-text-primary">1 kategori</span>: "Kedai Kopi"</span>
+                                            </li>
+                                            <li class="flex items-start gap-2">
+                                                <span class="text-primary mt-0.5">•</span>
+                                                <span>Google mengizinkan hingga <span class="font-bold text-text-primary">10 kategori</span></span>
+                                            </li>
+                                            <li class="flex items-start gap-2">
+                                                <span class="text-primary mt-0.5">•</span>
+                                                <span>Kehilangan <span class="font-bold text-text-primary">70-80% pelanggan potensial</span> dari kata kunci spesifik</span>
+                                            </li>
+                                        </ul>
+                                        <p class="mt-3 text-sm text-text-secondary leading-relaxed">"WiFi gratis" (12.000 pencarian/bulan), "tempat nugas" (9.500/bulan), dan "coworking space" (8.500/bulan) tidak terhubung ke bisnis Anda.</p>
+                                    </div>
+
+                                    <!-- Ideal Standard -->
+                                    <div>
+                                        <h4 class="text-sm font-semibold text-text-primary mb-3">Kategori yang Direkomendasikan</h4>
+                                        <div class="grid grid-cols-2 gap-2">
+                                            <div class="p-3 bg-white rounded-lg border border-border text-center">
+                                                <div class="text-lg font-bold text-primary">Kedai Kopi</div>
+                                                <div class="text-xs text-text-tertiary">✓ Sudah ada</div>
+                                            </div>
+                                            <div class="p-3 bg-white rounded-lg border border-primary text-center">
+                                                <div class="text-lg font-bold text-primary">Restoran / Kafe</div>
+                                                <div class="text-xs text-primary">+ Tambah</div>
+                                            </div>
+                                            <div class="p-3 bg-white rounded-lg border border-primary text-center">
+                                                <div class="text-lg font-bold text-primary">WiFi Gratis</div>
+                                                <div class="text-xs text-primary">+ Tambah</div>
+                                            </div>
+                                            <div class="p-3 bg-white rounded-lg border border-primary text-center">
+                                                <div class="text-lg font-bold text-primary">Workspace</div>
+                                                <div class="text-xs text-primary">+ Tambah</div>
+                                            </div>
+                                            <div class="p-3 bg-white rounded-lg border border-primary text-center">
+                                                <div class="text-lg font-bold text-primary">Tempat Nugas</div>
+                                                <div class="text-xs text-primary">+ Tambah</div>
+                                            </div>
+                                            <div class="p-3 bg-white rounded-lg border border-primary text-center">
+                                                <div class="text-lg font-bold text-primary">Breakfast Spot</div>
+                                                <div class="text-xs text-primary">+ Tambah</div>
+                                            </div>
+                                        </div>
+                                        <p class="mt-3 text-sm text-text-secondary">Dengan 5+ kategori, bisnis muncul di 3x lebih banyak jenis pencarian.</p>
+                                    </div>
+
+                                    <!-- Action Checklist -->
+                                    <div>
+                                        <h4 class="text-sm font-semibold text-text-primary mb-3">Rencana Tindakan</h4>
+                                        <div class="space-y-2">
+                                            <div class="flex items-start gap-3 p-3 bg-white rounded-lg border border-border hover:border-primary transition-colors">
+                                                <div class="flex-shrink-0 w-5 h-5 border-2 border-border rounded-md"></div>
+                                                <div class="flex-1">
+                                                    <p class="text-sm font-medium text-text-primary"><span class="font-bold">Buka Google Business Profile</span> → Info → Kategori → Edit</p>
+                                                    <p class="text-xs text-text-tertiary mt-1">Klik tombol pensil untuk menambah kategori</p>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-start gap-3 p-3 bg-white rounded-lg border border-border hover:border-primary transition-colors">
+                                                <div class="flex-shrink-0 w-5 h-5 border-2 border-border rounded-md"></div>
+                                                <div class="flex-1">
+                                                    <p class="text-sm font-medium text-text-primary"><span class="font-bold">Tambah 5 kategori:</span> Restoran, WiFi Gratis, Workspace, Tempat Nugas, Breakfast Spot</p>
+                                                    <p class="text-xs text-text-tertiary mt-1">Gunakan kolom pencarian untuk menemukan kategori yang tepat</p>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-start gap-3 p-3 bg-white rounded-lg border border-border hover:border-primary transition-colors">
+                                                <div class="flex-shrink-0 w-5 h-5 border-2 border-border rounded-md"></div>
+                                                <div class="flex-1">
+                                                    <p class="text-sm font-medium text-text-primary"><span class="font-bold">Verify di Google Maps:</span> Cari "WiFi gratis di dekat saya"</p>
+                                                    <p class="text-xs text-text-tertiary mt-1">Pastikan Warung Kopi Jaya muncul dalam hasil pencarian</p>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-start gap-3 p-3 bg-white rounded-lg border border-border hover:border-primary transition-colors">
+                                                <div class="flex-shrink-0 w-5 h-5 border-2 border-border rounded-md"></div>
+                                                <div class="flex-1">
+                                                    <p class="text-sm font-medium text-text-primary"><span class="font-bold">Update deskripsi:</span> "WiFi gratis kecepatan tinggi, cocok untuk kerja remote"</p>
+                                                    <p class="text-xs text-text-tertiary mt-1">Tambahkan informasi ini di deskripsi bisnis</p>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-start gap-3 p-3 bg-white rounded-lg border border-border hover:border-primary transition-colors">
+                                                <div class="flex-shrink-0 w-5 h-5 border-2 border-border rounded-md"></div>
+                                                <div class="flex-1">
+                                                    <p class="text-sm font-medium text-text-primary"><span class="font-bold">Timeline:</span> Selesai dalam <span class="font-bold">1 hari</span>, efek terlihat dalam <span class="font-bold">7 hari</span></p>
+                                                    <p class="text-xs text-text-tertiary mt-1">Perubahan akan diproses oleh Google dalam beberapa hari</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Suggestion 5 -->
+                        <div class="bg-white rounded-xl shadow-md border border-border overflow-hidden fade-in">
+                            <div
+                                class="p-5 cursor-pointer hover:bg-surface transition-colors"
+                                @click="expanded[5] = !expanded[5]"
+                            >
+                                <div class="flex items-start gap-4">
+                                    <div class="flex-shrink-0">
+                                        <div class="h-12 w-12 rounded-xl flex items-center justify-center bg-warningLight">
+                                            <i data-lucide="newspaper" class="h-6 w-6 text-warning"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="flex items-center justify-between mb-2">
+                                            <h4 class="font-semibold text-text-primary text-lg">Aktifkan Google Posts</h4>
+                                            <i data-lucide="chevron-down" class="h-5 w-5 text-text-tertiary transition-transform" :class="expanded[5] ? 'rotate-180' : ''"></i>
+                                        </div>
+                                        <p class="text-sm text-text-secondary mb-3">Akun Warung Kopi Jaya belum pernah posting dalam 90 hari. Kompetitor aktif posting 2-3x per minggu dan mendapatkan 25% lebih banyak engagement.</p>
+                                        <div class="flex items-center gap-2 flex-wrap">
+                                            <span class="px-2 py-1 rounded-lg text-xs font-medium bg-warningLight text-warning">Prioritas Sedang</span>
+                                            <span class="text-xs text-text-tertiary">Dampak: +25% engagement</span>
+                                            <span class="text-xs text-primary font-medium ml-auto">Klik untuk detail</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div x-show="expanded[5]" x-transition class="border-t border-border bg-surface p-6">
+                                <div class="space-y-6 max-w-2xl mx-auto">
+
+                                    <!-- Performance Gap Card -->
+                                    <div class="bg-white rounded-lg border border-border p-4 mb-4">
+                                        <h4 class="text-sm font-semibold text-text-primary mb-3">Aktivitas Google Posts</h4>
+                                        <div class="grid grid-cols-3 gap-4 text-center">
+                                            <div>
+                                                <div class="text-2xl font-bold text-error">0</div>
+                                                <div class="text-xs text-text-tertiary">Bisnis Anda</div>
+                                                <div class="text-xs text-text-tertiary">90 hari</div>
+                                            </div>
+                                            <div>
+                                                <div class="text-2xl font-bold text-success">2-3</div>
+                                                <div class="text-xs text-text-tertiary">Kompetitor Teratas</div>
+                                                <div class="text-xs text-text-tertiary">per minggu</div>
+                                            </div>
+                                            <div>
+                                                <div class="text-2xl font-bold text-warning">0 posts</div>
+                                                <div class="text-xs text-text-tertiary">Selisih</div>
+                                                <div class="text-xs text-text-tertiary">3 bulan</div>
+                                            </div>
+                                        </div>
+                                        <div class="mt-4 pt-4 border-t border-border text-center">
+                                            <p class="text-sm font-medium text-text-primary">Mulai posting <span class="font-bold text-primary">2-3x per minggu</span> untuk meningkatkan engagement <span class="font-bold text-success">+25%</span></p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Current Situation -->
+                                    <div>
+                                        <h4 class="text-sm font-semibold text-text-primary mb-3">Kondisi Saat Ini</h4>
+                                        <ul class="space-y-2 text-sm text-text-secondary leading-relaxed">
+                                            <li class="flex items-start gap-2">
+                                                <span class="text-primary mt-0.5">•</span>
+                                                <span><span class="font-bold text-text-primary">0 post</span> dalam <span class="font-bold text-text-primary">90 hari terakhir</span></span>
+                                            </li>
+                                            <li class="flex items-start gap-2">
+                                                <span class="text-primary mt-0.5">•</span>
+                                                <span>Kompetitor aktif posting mendapatkan <span class="font-bold text-text-primary">25% lebih banyak</span> click-to-call dan direction requests</span>
+                                            </li>
+                                            <li class="flex items-start gap-2">
+                                                <span class="text-primary mt-0.5">•</span>
+                                                <span>Setiap post muncul di <span class="font-bold text-text-primary">bagian atas profil</span> bisnis Anda</span>
+                                            </li>
+                                        </ul>
+                                        <p class="mt-3 text-sm text-text-secondary leading-relaxed">Google Posts adalah cara gratis untuk menampilkan promo, event, dan update langsung di halaman Google Maps.</p>
+                                    </div>
+
+                                    <!-- Ideal Standard -->
+                                    <div>
+                                        <h4 class="text-sm font-semibold text-text-primary mb-3">Konten Mix yang Ideal</h4>
+                                        <div class="space-y-3">
+                                            <div>
+                                                <div class="flex justify-between text-sm mb-1">
+                                                    <span class="text-text-secondary">Promo / Diskon</span>
+                                                    <span class="font-medium text-text-primary">40%</span>
+                                                </div>
+                                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                                    <div class="bg-primary h-2 rounded-full" style="width: 40%"></div>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <div class="flex justify-between text-sm mb-1">
+                                                    <span class="text-text-secondary">Event / Aktivitas</span>
+                                                    <span class="font-medium text-text-primary">30%</span>
+                                                </div>
+                                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                                    <div class="bg-primary h-2 rounded-full" style="width: 30%"></div>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <div class="flex justify-between text-sm mb-1">
+                                                    <span class="text-text-secondary">Update Bisnis</span>
+                                                    <span class="font-medium text-text-primary">20%</span>
+                                                </div>
+                                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                                    <div class="bg-primary h-2 rounded-full" style="width: 20%"></div>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <div class="flex justify-between text-sm mb-1">
+                                                    <span class="text-text-secondary">Storytelling</span>
+                                                    <span class="font-medium text-text-primary">10%</span>
+                                                </div>
+                                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                                    <div class="bg-primary h-2 rounded-full" style="width: 10%"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <p class="mt-3 text-sm text-text-secondary">Frekuensi: <span class="font-medium text-text-primary">2-3 post per minggu</span> • Setiap post aktif selama 7 hari</p>
+                                    </div>
+
+                                    <!-- Action Checklist -->
+                                    <div>
+                                        <h4 class="text-sm font-semibold text-text-primary mb-3">Rencana Tindakan</h4>
+                                        <div class="space-y-2">
+                                            <div class="flex items-start gap-3 p-3 bg-white rounded-lg border border-border hover:border-primary transition-colors">
+                                                <div class="flex-shrink-0 w-5 h-5 border-2 border-border rounded-md"></div>
+                                                <div class="flex-1">
+                                                    <p class="text-sm font-medium text-text-primary"><span class="font-bold">HARI 1:</span> Post promo "Happy Hour: Diskon 20% semua menu 2-5PM"</p>
+                                                    <p class="text-xs text-text-tertiary mt-1">Upload foto menu/interior (1080x1080px)</p>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-start gap-3 p-3 bg-white rounded-lg border border-border hover:border-primary transition-colors">
+                                                <div class="flex-shrink-0 w-5 h-5 border-2 border-border rounded-md"></div>
+                                                <div class="flex-1">
+                                                    <p class="text-sm font-medium text-text-primary"><span class="font-bold">HARI 3:</span> Post update "Menu baru! Coba Signature Dutch Egg Coffee kami"</p>
+                                                    <p class="text-xs text-text-tertiary mt-1">Tampilkan foto produk yang menarik</p>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-start gap-3 p-3 bg-white rounded-lg border border-border hover:border-primary transition-colors">
+                                                <div class="flex-shrink-0 w-5 h-5 border-2 border-border rounded-md"></div>
+                                                <div class="flex-1">
+                                                    <p class="text-sm font-medium text-text-primary"><span class="font-bold">HARI 5:</span> Post event "Live music setiap Jumat malam 7-10PM!"</p>
+                                                    <p class="text-xs text-text-tertiary mt-1">Gunakan foto atau poster event yang menarik</p>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-start gap-3 p-3 bg-white rounded-lg border border-border hover:border-primary transition-colors">
+                                                <div class="flex-shrink-0 w-5 h-5 border-2 border-border rounded-md"></div>
+                                                <div class="flex-1">
+                                                    <p class="text-sm font-medium text-text-primary"><span class="font-bold">Rutin:</span> Buat content calendar 1 bulan, schedule 2-3 post per minggu</p>
+                                                    <p class="text-xs text-text-tertiary mt-1">Gunakan Canva untuk template promo card</p>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-start gap-3 p-3 bg-white rounded-lg border border-border hover:border-primary transition-colors">
+                                                <div class="flex-shrink-0 w-5 h-5 border-2 border-border rounded-md"></div>
+                                                <div class="flex-1">
+                                                    <p class="text-sm font-medium text-text-primary"><span class="font-bold">Target 30 hari:</span> <span class="font-bold">9-12 post</span> dengan mixed content</p>
+                                                    <p class="text-xs text-text-tertiary mt-1">Target engagement: 50-100 views per post</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Suggestion 6 -->
+                        <div class="bg-white rounded-xl shadow-md border border-border overflow-hidden fade-in">
+                            <div
+                                class="p-5 cursor-pointer hover:bg-surface transition-colors"
+                                @click="expanded[6] = !expanded[6]"
+                            >
+                                <div class="flex items-start gap-4">
+                                    <div class="flex-shrink-0">
+                                        <div class="h-12 w-12 rounded-xl flex items-center justify-center bg-infoLight">
+                                            <i data-lucide="clock" class="h-6 w-6 text-info"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="flex items-center justify-between mb-2">
+                                            <h4 class="font-semibold text-text-primary text-lg">Update Jam Operasional & Special Hours</h4>
+                                            <i data-lucide="chevron-down" class="h-5 w-5 text-text-tertiary transition-transform" :class="expanded[6] ? 'rotate-180' : ''"></i>
+                                        </div>
+                                        <p class="text-sm text-text-secondary mb-3">Jam operasional Warung Kopi Jaya terakhir diupdate 6+ bulan lalu. Tambahkan special hours untuk hari libur nasional.</p>
+                                        <div class="flex items-center gap-2 flex-wrap">
+                                            <span class="px-2 py-1 rounded-lg text-xs font-medium bg-infoLight text-info">Prioritas Rendah</span>
+                                            <span class="text-xs text-text-tertiary">Dampak: Menghindari kekecewaan</span>
+                                            <span class="text-xs text-primary font-medium ml-auto">Klik untuk detail</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div x-show="expanded[6]" x-transition class="border-t border-border bg-surface p-6">
+                                <div class="space-y-6 max-w-2xl mx-auto">
+
+                                    <!-- Performance Gap Card -->
+                                    <div class="bg-white rounded-lg border border-border p-4 mb-4">
+                                        <h4 class="text-sm font-semibold text-text-primary mb-3">Update Jam Operasional</h4>
+                                        <div class="grid grid-cols-3 gap-4 text-center">
+                                            <div>
+                                                <div class="text-2xl font-bold text-error">6+ bulan</div>
+                                                <div class="text-xs text-text-tertiary">Terakhir diupdate</div>
+                                            </div>
+                                            <div>
+                                                <div class="text-2xl font-bold text-success">3 bulan</div>
+                                                <div class="text-xs text-text-tertiary">Standar Ideal</div>
+                                            </div>
+                                            <div>
+                                                <div class="text-2xl font-bold text-warning">0</div>
+                                                <div class="text-xs text-text-tertiary">Special Hours</div>
+                                            </div>
+                                        </div>
+                                        <div class="mt-4 pt-4 border-t border-border text-center">
+                                            <p class="text-sm font-medium text-text-primary">Cegah <span class="font-bold text-error">5-10 pelanggan/bulan</span> batal datang karena jam tidak jelas</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Current Situation -->
+                                    <div>
+                                        <h4 class="text-sm font-semibold text-text-primary mb-3">Kondisi Saat Ini</h4>
+                                        <ul class="space-y-2 text-sm text-text-secondary leading-relaxed">
+                                            <li class="flex items-start gap-2">
+                                                <span class="text-primary mt-0.5">•</span>
+                                                <span>Jam operasional tidak diupdate dalam <span class="font-bold text-text-primary">6+ bulan terakhir</span></span>
+                                            </li>
+                                            <li class="flex items-start gap-2">
+                                                <span class="text-primary mt-0.5">•</span>
+                                                <span><span class="font-bold text-text-primary">Special hours</span> untuk hari libur nasional tidak diisi</span>
+                                            </li>
+                                            <li class="flex items-start gap-2">
+                                                <span class="text-primary mt-0.5">•</span>
+                                                <span>Perkiraan <span class="font-bold text-text-primary">5-10 pelanggan/bulan</span> batal datang karena jam tidak jelas</span>
+                                            </li>
+                                        </ul>
+                                        <p class="mt-3 text-sm text-text-secondary leading-relaxed">Informasi jam yang outdated menyebabkan kekecewaan dan berpotensi ulasan negatif.</p>
+                                    </div>
+
+                                    <!-- Ideal Standard -->
+                                    <div>
+                                        <h4 class="text-sm font-semibold text-text-primary mb-3">Hari Libur Nasional untuk Special Hours</h4>
+                                        <div class="grid grid-cols-2 gap-2">
+                                            <div class="p-3 bg-white rounded-lg border border-border">
+                                                <div class="text-sm font-medium text-text-primary">Idul Fitri</div>
+                                                <div class="text-xs text-text-tertiary mt-1">Biasanya buka lebih siang</div>
+                                            </div>
+                                            <div class="p-3 bg-white rounded-lg border border-border">
+                                                <div class="text-sm font-medium text-text-primary">Natal & Tahun Baru</div>
+                                                <div class="text-xs text-text-tertiary mt-1">Jam khusus</div>
+                                            </div>
+                                            <div class="p-3 bg-white rounded-lg border border-border">
+                                                <div class="text-sm font-medium text-text-primary">Kemerdekaan (17 Agustus)</div>
+                                                <div class="text-xs text-text-tertiary mt-1">Hari libur nasional</div>
+                                            </div>
+                                            <div class="p-3 bg-white rounded-lg border border-border">
+                                                <div class="text-sm font-medium text-text-primary">Lainnya</div>
+                                                <div class="text-xs text-text-tertiary mt-1">Waisak, Nyepi, dll</div>
+                                            </div>
+                                        </div>
+                                        <p class="mt-3 text-sm text-text-secondary">Update jam operasional setiap ada perubahan (same-day update) dan minimal review setiap 3 bulan.</p>
+                                    </div>
+
+                                    <!-- Action Checklist -->
+                                    <div>
+                                        <h4 class="text-sm font-semibold text-text-primary mb-3">Rencana Tindakan</h4>
+                                        <div class="space-y-2">
+                                            <div class="flex items-start gap-3 p-3 bg-white rounded-lg border border-border hover:border-primary transition-colors">
+                                                <div class="flex-shrink-0 w-5 h-5 border-2 border-border rounded-md"></div>
+                                                <div class="flex-1">
+                                                    <p class="text-sm font-medium text-text-primary"><span class="font-bold">Review jam saat ini:</span> Google Business Profile → Info → Jam Operasional</p>
+                                                    <p class="text-xs text-text-tertiary mt-1">Verify bahwa jam masih akurat</p>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-start gap-3 p-3 bg-white rounded-lg border border-border hover:border-primary transition-colors">
+                                                <div class="flex-shrink-0 w-5 h-5 border-2 border-border rounded-md"></div>
+                                                <div class="flex-1">
+                                                    <p class="text-sm font-medium text-text-primary"><span class="font-bold">Tambah special hours:</span> Idul Fitri, Natal, Tahun Baru, Kemerdekaan (17 Agustus)</p>
+                                                    <p class="text-xs text-text-tertiary mt-1">Klik "Add special hours" untuk setiap hari libur</p>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-start gap-3 p-3 bg-white rounded-lg border border-border hover:border-primary transition-colors">
+                                                <div class="flex-shrink-0 w-5 h-5 border-2 border-border rounded-md"></div>
+                                                <div class="flex-1">
+                                                    <p class="text-sm font-medium text-text-primary"><span class="font-bold">Set reminder:</span> Set di HP setiap 3 bulan untuk review jam operasional</p>
+                                                    <p class="text-xs text-text-tertiary mt-1">Pastikan jam tetap akurat seiring waktu</p>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-start gap-3 p-3 bg-white rounded-lg border border-border hover:border-primary transition-colors">
+                                                <div class="flex-shrink-0 w-5 h-5 border-2 border-border rounded-md"></div>
+                                                <div class="flex-1">
+                                                    <p class="text-sm font-medium text-text-primary"><span class="font-bold">Communication:</span> Jika ada perubahan mendadak, buat Google Post segera</p>
+                                                    <p class="text-xs text-text-tertiary mt-1">"UPDATE: Hari ini tutup sampai jam X karena [alasan]"</p>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-start gap-3 p-3 bg-white rounded-lg border border-border hover:border-primary transition-colors">
+                                                <div class="flex-shrink-0 w-5 h-5 border-2 border-border rounded-md"></div>
+                                                <div class="flex-1">
+                                                    <p class="text-sm font-medium text-text-primary"><span class="font-bold">Transparency:</span> Tambahkan catatan di deskripsi bisnis</p>
+                                                    <p class="text-xs text-text-tertiary mt-1">"Jam dapat berubah. Untuk konfirmasi, hubungi 0812-3456-7890"</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Suggestion 7 -->
+                        <div class="bg-white rounded-xl shadow-md border border-border overflow-hidden fade-in">
+                            <div
+                                class="p-5 cursor-pointer hover:bg-surface transition-colors"
+                                @click="expanded[7] = !expanded[7]"
+                            >
+                                <div class="flex items-start gap-4">
+                                    <div class="flex-shrink-0">
+                                        <div class="h-12 w-12 rounded-xl flex items-center justify-center bg-infoLight">
+                                            <i data-lucide="star" class="h-6 w-6 text-info"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="flex items-center justify-between mb-2">
+                                            <h4 class="font-semibold text-text-primary text-lg">Dapatkan 172 Ulasan Lagi</h4>
+                                            <i data-lucide="chevron-down" class="h-5 w-5 text-text-tertiary transition-transform" :class="expanded[7] ? 'rotate-180' : ''"></i>
+                                        </div>
+                                        <p class="text-sm text-text-secondary mb-3">Warung Kopi Jaya memiliki 328 ulasan. Top competitor di Jakarta Pusat memiliki 600-800 ulasan. Lebih banyak ulasan = lebih kepercayaan.</p>
+                                        <div class="flex items-center gap-2 flex-wrap">
+                                            <span class="px-2 py-1 rounded-lg text-xs font-medium bg-infoLight text-info">Prioritas Rendah</span>
+                                            <span class="text-xs text-text-tertiary">Dampak: +5-10 ulasan/bulan</span>
+                                            <span class="text-xs text-primary font-medium ml-auto">Klik untuk detail</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div x-show="expanded[7]" x-transition class="border-t border-border bg-surface p-6">
+                                <div class="space-y-6 max-w-2xl mx-auto">
+
+                                    <!-- Performance Gap Card -->
+                                    <div class="bg-white rounded-lg border border-border p-4 mb-4">
+                                        <h4 class="text-sm font-semibold text-text-primary mb-3">Jumlah Ulasan</h4>
+                                        <div class="grid grid-cols-3 gap-4 text-center">
+                                            <div>
+                                                <div class="text-2xl font-bold text-error">328</div>
+                                                <div class="text-xs text-text-tertiary">Bisnis Anda</div>
+                                            </div>
+                                            <div>
+                                                <div class="text-2xl font-bold text-success">700+</div>
+                                                <div class="text-xs text-text-tertiary">Kompetitor Teratas</div>
+                                            </div>
+                                            <div>
+                                                <div class="text-2xl font-bold text-warning">-172</div>
+                                                <div class="text-xs text-text-tertiary">Selisih</div>
+                                            </div>
+                                        </div>
+                                        <div class="mt-4 pt-4 border-t border-border text-center">
+                                            <p class="text-sm font-medium text-text-primary">Dapatkan <span class="font-bold text-primary">172 ulasan lagi</span> untuk menyamai top kompetitor</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Current Situation -->
+                                    <div>
+                                        <h4 class="text-sm font-semibold text-text-primary mb-3">Kondisi Saat Ini</h4>
+                                        <ul class="space-y-2 text-sm text-text-secondary leading-relaxed">
+                                            <li class="flex items-start gap-2">
+                                                <span class="text-primary mt-0.5">•</span>
+                                                <span>Warung Kopi Jaya memiliki <span class="font-bold text-text-primary">328 ulasan</span> Google</span>
+                                            </li>
+                                            <li class="flex items-start gap-2">
+                                                <span class="text-primary mt-0.5">•</span>
+                                                <span>Top 3 kompetitor memiliki rata-rata <span class="font-bold text-text-primary">700 ulasan</span></span>
+                                            </li>
+                                            <li class="flex items-start gap-2">
+                                                <span class="text-primary mt-0.5">•</span>
+                                                <span>Pelanggan mempercayai bisnis dengan <span class="font-bold text-text-primary">500+ ulasan</span> sebagai established business</span>
+                                            </li>
+                                        </ul>
+                                        <p class="mt-3 text-sm text-text-secondary leading-relaxed">Gap 172 ulasan membuat bisnis kurang dominan di peringkat Google Maps.</p>
+                                    </div>
+
+                                    <!-- Ideal Standard -->
+                                    <div>
+                                        <h4 class="text-sm font-semibold text-text-primary mb-3">Target Pertumbuhan Ulasan</h4>
+                                        <div class="space-y-3">
+                                            <div class="flex items-center justify-between p-3 bg-white rounded-lg border border-border">
+                                                <div>
+                                                    <div class="text-sm font-medium text-text-primary">Posisi Saat Ini</div>
+                                                    <div class="text-xs text-text-tertiary mt-1">328 ulasan</div>
+                                                </div>
+                                                <div class="text-right">
+                                                    <div class="text-lg font-bold text-error">328</div>
+                                                    <div class="text-xs text-text-tertiary">ulasan</div>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-center justify-between p-3 bg-white rounded-lg border border-border">
+                                                <div>
+                                                    <div class="text-sm font-medium text-text-primary">Target 12 Bulan</div>
+                                                    <div class="text-xs text-text-tertiary mt-1">+180-240 ulasan</div>
+                                                </div>
+                                                <div class="text-right">
+                                                    <div class="text-lg font-bold text-warning">500-570</div>
+                                                    <div class="text-xs text-text-tertiary">ulasan</div>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-center justify-between p-3 bg-white rounded-lg border border-success">
+                                                <div>
+                                                    <div class="text-sm font-medium text-text-primary">Target 18 Bulan</div>
+                                                    <div class="text-xs text-text-tertiary mt-1">+400-500 ulasan</div>
+                                                </div>
+                                                <div class="text-right">
+                                                    <div class="text-lg font-bold text-success">700-800</div>
+                                                    <div class="text-xs text-text-tertiary">ulasan</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <p class="mt-3 text-sm text-text-secondary">Realistic target: <span class="font-medium text-text-primary">15-20 ulasan/bulan</span> selama 12-18 bulan.</p>
+                                    </div>
+
+                                    <!-- Action Checklist -->
+                                    <div>
+                                        <h4 class="text-sm font-semibold text-text-primary mb-3">Rencana Tindakan</h4>
+                                        <div class="space-y-2">
+                                            <div class="flex items-start gap-3 p-3 bg-white rounded-lg border border-border hover:border-primary transition-colors">
+                                                <div class="flex-shrink-0 w-5 h-5 border-2 border-border rounded-md"></div>
+                                                <div class="flex-1">
+                                                    <p class="text-sm font-medium text-text-primary"><span class="font-bold">QR Code di seluruh touchpoint:</span> Receipt, meja, counter, pintu, packaging</p>
+                                                    <p class="text-xs text-text-tertiary mt-1">Design dengan branding Warung Kopi Jaya</p>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-start gap-3 p-3 bg-white rounded-lg border border-border hover:border-primary transition-colors">
+                                                <div class="flex-shrink-0 w-5 h-5 border-2 border-border rounded-md"></div>
+                                                <div class="flex-1">
+                                                    <p class="text-sm font-medium text-text-primary"><span class="font-bold">Staff request:</span> Minta review saat pelanggan terlihat senang</p>
+                                                    <p class="text-xs text-text-tertiary mt-1">Script: "Kalau ada waktu, review di Google sangat membantu kami"</p>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-start gap-3 p-3 bg-white rounded-lg border border-border hover:border-primary transition-colors">
+                                                <div class="flex-shrink-0 w-5 h-5 border-2 border-border rounded-md"></div>
+                                                <div class="flex-1">
+                                                    <p class="text-sm font-medium text-text-primary"><span class="font-bold">WhatsApp follow up:</span> Kirim pesan 2-3 hari setelah kunjungan</p>
+                                                    <p class="text-xs text-text-tertiary mt-1">"Kami sangat menghargai review Anda di Google"</p>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-start gap-3 p-3 bg-white rounded-lg border border-border hover:border-primary transition-colors">
+                                                <div class="flex-shrink-0 w-5 h-5 border-2 border-border rounded-md"></div>
+                                                <div class="flex-1">
+                                                    <p class="text-sm font-medium text-text-primary"><span class="font-bold">Insentif etis:</span> Free refill atau diskon 10% untuk review</p>
+                                                    <p class="text-xs text-text-tertiary mt-1">Tampilkan review untuk mendapatkan penawaran</p>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-start gap-3 p-3 bg-white rounded-lg border border-border hover:border-primary transition-colors">
+                                                <div class="flex-shrink-0 w-5 h-5 border-2 border-border rounded-md"></div>
+                                                <div class="flex-1">
+                                                    <p class="text-sm font-medium text-text-primary"><span class="font-bold">Target:</span> <span class="font-bold">15-20 ulasan/bulan</span> selama 12 bulan</p>
+                                                    <p class="text-xs text-text-tertiary mt-1">Total: 180-240 ulasan tambahan dalam setahun</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="bg-gradient-to-br from-primary to-secondary rounded-2xl shadow-lg p-8 text-white fade-in">
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-2">Siap untuk Meningkatkan Skor Anda?</h3>
+                            <p class="text-white/80 text-lg">Terapkan saran di atas dan lihat perbedaannya dalam 30 hari</p>
+                        </div>
+                        <button class="px-8 py-4 bg-white text-primary font-semibold rounded-xl hover:bg-surface transition-colors duration-200 flex items-center gap-2 flex-shrink-0">
+                            <i data-lucide="trending-up" class="h-5 w-5"></i>
+                            <span>Lacak Progres</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-white border-t border-border py-4">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm text-text-tertiary">
+                <p>© 2025 MapScore. Dibuat dengan ❤️ untuk bisnis Indonesia</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
