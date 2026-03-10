@@ -2,3 +2,4 @@
 *.png
 /.devenv.flake.nix
 /.devenv/
+/presentation/*.pdf
