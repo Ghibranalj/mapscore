@@ -29,20 +29,11 @@ jobs:
       - name: Install Marp CLI
         run: npm install -g @marp-team/marp-cli
 
-      - name: Install Pandoc
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y pandoc
-
       - name: Build presentation PDF
         run: |
           cd presentation
           marp presentasi-mapscore.md --pdf --allow-local-files
-
-      - name: Build presentation PPT
-        run: |
-          cd presentation
-          pandoc presentasi-mapscore.md -o presentasi-mapscore.pptx
+          marp presentasi-mapscore.md --pptx --allow-local-files
 
       - name: Get version from git
         id: version
