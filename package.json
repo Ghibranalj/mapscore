@@ -5,10 +5,11 @@
   "main": "index.js",
   "scripts": {
     "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
-    "dev:backend": "npm run build:backend && concurrently \"tsc -p backend/tsconfig.json --watch\" \"node --watch .dist/backend/main.js\"",
+    "dev:be": "npm run dev:backend",
+    "dev:backend": "nest start --watch",
     "dev:frontend": "vite",
     "build": "npm run build:backend && npm run build:frontend",
-    "build:backend": "tsc -p backend/tsconfig.json",
+    "build:backend": "nest build",
     "build:frontend": "vite build",
     "start:backend": "node .dist/backend/main.js",
     "preview:frontend": "vite preview",
@@ -37,6 +38,8 @@
     "rxjs": "^7.8.2"
   },
   "devDependencies": {
+    "@nestjs/cli": "^11.0.21",
+    "@nestjs/schematics": "^11.1.0",
     "@tanstack/react-router": "^1.168.10",
     "@tanstack/router-plugin": "^1.167.12",
     "@types/node": "^25.5.2",
