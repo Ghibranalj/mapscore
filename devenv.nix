@@ -10,12 +10,13 @@
   };
 
   # React is typically managed by `bun install`, so no explicit system package is needed.
-  packages = [
+  packages = with pkgs; [
     # pkgs.typst
     # pkgs.uv
     # (pkgs.texlive.combine {
     #   inherit (pkgs.texlive) scheme-small tcolorbox;
     # })
+    postgresql
   ];
 
   # See full reference at https://devenv.sh/reference/options/
